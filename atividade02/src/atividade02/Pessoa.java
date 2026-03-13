@@ -4,7 +4,6 @@ import java.lang.Math;
 import java.util.Calendar;
 
 public class Pessoa {
-	Data date = new Data();
 	Calendar c = Calendar.getInstance();
 	
 	private String firstName;
@@ -29,6 +28,7 @@ public class Pessoa {
 	public void setHeight(double height) {this.height = height;}
 	public void setWeight(double weight) {this.weight = weight;}
 	public void setIMC(double IMC) {this.IMC = IMC;}
+	public void setDataNascimento(Data dataNascimento) {this.dataNascimento = dataNascimento;}
 	 
 	// getters
 	
@@ -39,21 +39,20 @@ public class Pessoa {
 	public double getWeight() {return weight;}
 	public double getIMC() {return IMC;}
 	
-	public int calculaIdade(String birthday) {
-		int idade=0;
-		
-		idade = c.get(Calendar.YEAR) - date.getAno();
-		if (c.get(Calendar.MONTH) < date.getMes()) {
-			idade = idade - 1;
-		}
-		if (c.get(Calendar.MONTH) < date.getMes() && c.get(Calendar.DAY_OF_MONTH) < date.getDia()) {
-			idade = idade - 1;
-		}
-		
-		setAge(idade);
-		
+	public int calculaIdade() {
 
-		return getAge();
+	    int idade = c.get(Calendar.YEAR) - dataNascimento.getAno();
+
+	    if (c.get(Calendar.MONTH) + 1 < dataNascimento.getMes() ||
+	       (c.get(Calendar.MONTH) + 1 == dataNascimento.getMes() &&
+	        c.get(Calendar.DAY_OF_MONTH) < dataNascimento.getDia())) {
+
+	        idade--;
+	    }
+
+	    setAge(idade);
+
+	    return idade;
 	}
 	
 	public double calculateIMC() {
