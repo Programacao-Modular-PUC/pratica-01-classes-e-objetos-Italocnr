@@ -12,7 +12,7 @@ public class Pessoa {
 	private double height;
 	private double weight;
 	private double IMC;
-	private Data dataNascimento;
+	private Data dateOfBirth;
 	
 	public Pessoa(String firstName, String lastName, double height, double weight){
 		this.firstName = firstName;
@@ -28,7 +28,7 @@ public class Pessoa {
 	public void setHeight(double height) {this.height = height;}
 	public void setWeight(double weight) {this.weight = weight;}
 	public void setIMC(double IMC) {this.IMC = IMC;}
-	public void setDataNascimento(Data dataNascimento) {this.dataNascimento = dataNascimento;}
+	public void setDateOfBirth(Data dateOfBirth) {this.dateOfBirth = dateOfBirth;}
 	 
 	// getters
 	
@@ -39,13 +39,13 @@ public class Pessoa {
 	public double getWeight() {return weight;}
 	public double getIMC() {return IMC;}
 	
-	public int calculaIdade() {
+	public int calculateAge() {
 
-	    int idade = c.get(Calendar.YEAR) - dataNascimento.getAno();
+	    int idade = c.get(Calendar.YEAR) - dateOfBirth.getAno();
 
-	    if (c.get(Calendar.MONTH) + 1 < dataNascimento.getMes() ||
-	       (c.get(Calendar.MONTH) + 1 == dataNascimento.getMes() &&
-	        c.get(Calendar.DAY_OF_MONTH) < dataNascimento.getDia())) {
+	    if (c.get(Calendar.MONTH) + 1 < dateOfBirth.getMes() ||
+	       (c.get(Calendar.MONTH) + 1 == dateOfBirth.getMes() &&
+	        c.get(Calendar.DAY_OF_MONTH) < dateOfBirth.getDia())) {
 
 	        idade--;
 	    }
