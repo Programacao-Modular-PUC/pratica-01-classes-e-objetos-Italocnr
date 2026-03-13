@@ -6,10 +6,10 @@ public class Program {
 	
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
+		Data date = new Data();
 		
 		String firstName;
-		String lastName;
-		int age;
+		String lastName, birthday, dia, mes, ano;
 		double height, weight;
 
 		
@@ -17,22 +17,26 @@ public class Program {
 		firstName = sc.nextLine();
 		System.out.println("Digite seu sobrenome: ");
 		lastName = sc.nextLine();
-		System.out.println("Digite a sua idade:");
-		age = sc.nextInt();
+		System.out.println("Digite sua data de nascimento:");
+		birthday = sc.nextLine();
 		System.out.println("Digite a sua altura: ");
 		height = sc.nextDouble();
 		System.out.println("Digite o seu peso: ");
 		weight = sc.nextDouble();
 		
-		Pessoa pessoa = new Pessoa(firstName,lastName,age,height,weight);
-
-
-		pessoa.calculateIMC();
-	
+		dia = birthday.substring(0,2);
+		mes = birthday.substring(3,5);
+		ano = birthday.substring(6, 10);
 		
-		System.out.printf("Ola, %s %s, conforme os dados informados seu IMC e %.2f e sua "
-				+ "faixa de massa corporal e %s", pessoa.getFirstName(), pessoa.getLastName(), pessoa.getIMC(), pessoa.calculateBodyMassRange());
-	
+		date.setDia(Integer.parseInt(dia));
+		date.setMes(Integer.parseInt(mes));
+		date.setAno(Integer.parseInt(ano));
+		
+		
+		Pessoa pessoas = new Pessoa(firstName, lastName, height, weight);
+		
+		System.out.printf("%d", pessoas.getAge());
+		
 		sc.close();
 	}
 }

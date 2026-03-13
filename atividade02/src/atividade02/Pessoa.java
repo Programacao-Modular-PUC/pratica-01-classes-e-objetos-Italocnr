@@ -1,19 +1,23 @@
 package atividade02;
 
 import java.lang.Math;
+import java.util.Calendar;
 
 public class Pessoa {
+	Data date = new Data();
+	Calendar c = Calendar.getInstance();
+	
 	private String firstName;
 	private String lastName;
 	private int age;
 	private double height;
 	private double weight;
 	private double IMC;
+	private Data dataNascimento;
 	
-	public Pessoa(String firstName, String lastName, int age, double height, double weight){
+	public Pessoa(String firstName, String lastName, double height, double weight){
 		this.firstName = firstName;
 		this.lastName = lastName;
-		this.age = age;
 		this.height = height;
 		this.weight = weight;
 	}
@@ -34,6 +38,23 @@ public class Pessoa {
 	public double getHeight() {return height;}
 	public double getWeight() {return weight;}
 	public double getIMC() {return IMC;}
+	
+	public int calculaIdade(String birthday) {
+		int idade=0;
+		
+		idade = c.get(Calendar.YEAR) - date.getAno();
+		if (c.get(Calendar.MONTH) < date.getMes()) {
+			idade = idade - 1;
+		}
+		if (c.get(Calendar.MONTH) < date.getMes() && c.get(Calendar.DAY_OF_MONTH) < date.getDia()) {
+			idade = idade - 1;
+		}
+		
+		setAge(idade);
+		
+
+		return getAge();
+	}
 	
 	public double calculateIMC() {
 		setIMC(weight / Math.pow(height,2));
